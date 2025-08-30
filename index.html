@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMM Services Search</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #040000;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,0,0,0.25) 0%, transparent 60%) repeat;
+      background-size: 400px 400px;
+      animation: moveGlow 15s linear infinite;
+      z-index: 0;
+    }
+    @keyframes moveGlow {
+      0% { background-position: 0 0; }
+      50% { background-position: 500px 500px; }
+      100% { background-position: 0 0; }
+    }
+
+    .glow-card {
+      background: #191919;
+      border-radius: 15px;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease-in-out;
+    }
+    .glow-card:hover {
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+      transform: scale(1.01);
+    }
+
+    .glow-service {
+      background: #191919;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      overflow: hidden;
+    }
+    .glow-service h4 {
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+    .glow-service:hover h4 {
+      color: #fff;
+      text-shadow: 0 0 12px rgba(255,255,255,1);
+    }
+    .glow-service .details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.4s ease-in-out;
+    }
+    .glow-service.expanded .details {
+      max-height: 300px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    .buy-btn {
+      margin-top: 8px;
+      display: inline-block;
+      padding: 8px 16px;
+      background: #ff0000;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease-in-out;
+    }
+    .buy-btn:hover {
+      background: #cc0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div class="max-w-5xl mx-auto p-8 relative z-10">
+    <h2 class="text-3xl font-bold text-center mb-6 drop-shadow-lg">🔍 Search Our SMM Services</h2>
+
+    <!-- Search -->
+    <div class="flex justify-center mb-8 relative z-10">
+      <input id="searchInput" type="text" 
+        placeholder="Type a service name..."
+        class="w-full max-w-2xl px-5 py-3 text-gray-900 rounded-l-xl shadow-lg focus:ring-2 focus:ring-red-500">
+      <button onclick="renderServices(searchInput.value)" class="px-6 py-3 bg-red-600 text-white font-semibold rounded-r-xl hover:bg-red-700 transition">Search</button>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="space-y-6"></div>
+  </div>
+
+<script>
+  const services = [
+    {
+      category: "TikTok Services",
+      items: [
+        { name: "1M Simple Views", price: 399, unit: "per 1M", desc: "Boost TikTok reach with 1M real views." },
+        { name: "1K Likes", price: 90, unit: "per 1K", desc: "Engage your TikTok with 1K likes." },
+        { name: "1K Followers", price: 650, unit: "per 1K", desc: "Get TikTok followers quickly." },
+        { name: "1K Comments", price: 900, unit: "per 1K", desc: "Real TikTok comments for engagement." },
+        { name: "100K Monetization Page Views", price: 1800, unit: "per 100K", desc: "TikTok page views for monetization." }
+      ]
+    },
+    {
+      category: "YouTube Services",
+      items: [
+        { name: "1K Subscribers", price: 950, unit: "per 1K", desc: "Boost your YouTube with active subscribers." },
+        { name: "1K Likes", price: 180, unit: "per 1K", desc: "YouTube video likes for ranking." },
+        { name: "1K Views", price: 450, unit: "per 1K", desc: "High retention YouTube views." },
+        { name: "4K Watch Hours", price: 4500, unit: "package", desc: "Get monetization watch hours." }
+      ]
+    },
+    {
+      category: "Instagram Services",
+      items: [
+        { name: "10K Views", price: 200, unit: "per 10K", desc: "Boost Instagram reach with video views." },
+        { name: "1K Likes", price: 20, unit: "per 1K", desc: "IG post likes for engagement." },
+        { name: "1K Followers", price: 650, unit: "per 1K", desc: "Grow your Instagram followers." }
+      ]
+    },
+    {
+      category: "Facebook Services",
+      items: [
+        { name: "1K Page Followers", price: 450, unit: "per 1K", desc: "Grow your Facebook page followers." },
+        { name: "1K Likes", price: 190, unit: "per 1K", desc: "Boost page likes." },
+        { name: "1K Views", price: 30, unit: "per 1K", desc: "Cheap Facebook video views." }
+      ]
+    }
+  ];
+
+  const results = document.getElementById("results");
+
+  function renderServices(filter = "") {
+    results.innerHTML = "";
+    services.forEach(cat => {
+      let filtered = cat.items.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()));
+      if (filtered.length > 0) {
+        let html = `<div class="glow-card"><h3 class="text-2xl font-bold mb-3">${cat.category}</h3>`;
+        filtered.forEach(service => {
+          let link = `https://wa.me/923162045631?text=Hi,%20I%20want%20to%20buy%20${service.name}%20(${service.price} PKR ${service.unit})`;
+          html += `
+            <div class="glow-service">
+              <h4 class="text-lg font-semibold">${service.name}</h4>
+              <p class="text-gray-400">Price: <span class="text-red-400 font-bold">${service.price} PKR</span> ${service.unit}</p>
+              <div class="details text-sm text-gray-300">
+                <p>📌 ${service.desc}</p>
+              </div>
+              <a href="${link}" target="_blank" class="buy-btn">Buy Now</a>
+            </div>`;
+        });
+        html += "</div>";
+        results.innerHTML += html;
+      }
+    });
+
+    document.querySelectorAll(".glow-service").forEach(el => {
+      el.addEventListener("click", () => el.classList.toggle("expanded"));
+    });
+  }
+
+  document.getElementById("searchInput").addEventListener("keyup", (e) => renderServices(e.target.value));
+  renderServices();
+</script>
+</body>
+</html>
